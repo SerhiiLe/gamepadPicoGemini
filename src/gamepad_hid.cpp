@@ -164,24 +164,9 @@ static uint8_t compute_hat_standard(uint32_t button_mask) {
 
 // Compute 4-bit Hat Switch for DualShock 4 (0=Up, 1=Up-Right, ..., 7=Up-Left, 8=Neutral)
 static uint8_t compute_hat_ds4(uint32_t button_mask) {
-    bool up    = (button_mask & (1UL << 13)) != 0;
-    bool down  = (button_mask & (1UL << 14)) != 0;
-    bool left  = (button_mask & (1UL << 15)) != 0;
-    bool right = (button_mask & (1UL << 16)) != 0;
-
-    // SOCD Cleaning
-    if (up && down)    { up = false; down = false; }
-    if (left && right) { left = false; right = false; }
-
-    if (up && right)   return 1; // Up-Right
-    if (right && down) return 3; // Down-Right
-    if (down && left)  return 5; // Down-Left
-    if (left && up)    return 7; // Up-Left
-    if (up)            return 0; // Up
-    if (right)         return 2; // Right
-    if (down)          return 4; // Down
-    if (left)          return 6; // Left
-
+    // Как стандарт, но сдвинуто на 1
+    uint8_t hat = compute_hat_standard(button_mask);
+    if (hat) return hat - 1;
     return 8; // Neutral
 }
 
